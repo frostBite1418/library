@@ -25,7 +25,7 @@ function addBookToLibrary() {
     const title = prompt("What is the title of your book?")
     const author = prompt("Who is the author of the book?")
     const numPages = prompt("How many pages does the book have?")
-    const readStatus = prompt("Have you finished reading the book?")
+    const readStatus = prompt("Have you finished reading the book? (Yes/No)")
 
     const newBook = new Book(author, title, numPages, readStatus)
     myLibrary.push(newBook)
@@ -48,13 +48,19 @@ function displayBookToLibrary() {
         cardContainerOne.classList.add("container_one")
         cardContainerTwo.classList.add("container_two")
         readButton.id = "change_status"
-        readButton.textContent = "Change Status"
+
+        if (book.readStatus.toLowerCase() === "no") {
+            readButton.textContent = "Have Read?"
+            readStatus.textContent = `${book.readStatus}, have not yet read`
+        } else {
+            readButton.textContent = "Not Yet Read?"
+            readStatus.textContent = `${book.readStatus}, have read`
+        }
 
         // Change text content based on the objects
         bookTitle.textContent = book.title
         author.textContent = book.author
         numPages.textContent = `${book.numPages} Pages`
-        readStatus.textContent = `${book.readStatus}, have not yet read`
 
         mainContent.append(mainCardContainer)
         mainCardContainer.append(cardContainerOne)
@@ -62,8 +68,22 @@ function displayBookToLibrary() {
         mainCardContainer.append(cardContainerTwo)
         cardContainerTwo.append(numPages, readStatus, readButton)
 
+         // Add button event listener to switch between read and have not read
+        readButton.addEventListener('click', () => {
+            if (readStatus.textContent === "No, have not yet read") {
+                readButton.textContent = "Not Yet Read?"
+                book.readStatus = "Yes"
+                readStatus.textContent = `${book.readStatus}, have read`
+            } else {
+                readButton.textContent = "Have Read?"
+                book.readStatus = "No"
+                readStatus.textContent = `${book.readStatus}, have not yet read`
+            }
+        })
     })
 }
+
+       
 
 recordButton.addEventListener("click", () => {
     addBookToLibrary()
