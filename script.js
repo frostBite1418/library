@@ -1,5 +1,11 @@
+// Select parent of cards
+const mainContent = document.querySelector("main")
+
 // Create an array where all the books will be stored
 const myLibrary = []
+
+// Select record button
+const recordButton = document.getElementById("record")
 
 function Book(author, title, numPages, readStatus) {
     // Constructor will throw an error if call did not include "new"
@@ -11,6 +17,7 @@ function Book(author, title, numPages, readStatus) {
     this.title = title
     this.numPages = numPages
     this.readStatus = readStatus
+    this.id = crypto.randomUUID()
 }
 
 function addBookToLibrary() {
@@ -20,6 +27,45 @@ function addBookToLibrary() {
     const numPages = prompt("How many pages does the book have?")
     const readStatus = prompt("Have you finished reading the book?")
 
-    const newBook = new Book(title, author, numPages, readStatus)
+    const newBook = new Book(author, title, numPages, readStatus)
     myLibrary.push(newBook)
 }
+
+function displayBookToLibrary() {
+    myLibrary.forEach(book => {
+        // Add cards to HTML
+        let mainCardContainer = document.createElement("div")
+        let cardContainerOne = document.createElement("div")
+        let cardContainerTwo = document.createElement("div")
+        let bookTitle = document.createElement("h3")
+        let author = document.createElement("div")
+        let numPages = document.createElement("div")
+        let readStatus = document.createElement("div")
+        let readButton = document.createElement("button")
+
+        // Add appropriate containers and buttons with their respective classes
+        mainCardContainer.classList.add("main_container")
+        cardContainerOne.classList.add("container_one")
+        cardContainerTwo.classList.add("container_two")
+        readButton.id = "change_status"
+        readButton.textContent = "Change Status"
+
+        // Change text content based on the objects
+        bookTitle.textContent = book.title
+        author.textContent = book.author
+        numPages.textContent = `${book.numPages} Pages`
+        readStatus.textContent = `${book.readStatus}, have not yet read`
+
+        mainContent.append(mainCardContainer)
+        mainCardContainer.append(cardContainerOne)
+        cardContainerOne.append(bookTitle, author)
+        mainCardContainer.append(cardContainerTwo)
+        cardContainerTwo.append(numPages, readStatus, readButton)
+
+    })
+}
+
+recordButton.addEventListener("click", () => {
+    addBookToLibrary()
+    displayBookToLibrary()
+})
