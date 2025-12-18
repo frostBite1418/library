@@ -2,7 +2,7 @@
 const mainContent = document.querySelector("main")
 
 // Create an array where all the books will be stored
-const myLibrary = []
+let myLibrary = []
 
 // Select record button
 const recordButton = document.getElementById("record")
@@ -42,12 +42,14 @@ function displayBookToLibrary() {
         let numPages = document.createElement("div")
         let readStatus = document.createElement("div")
         let readButton = document.createElement("button")
+        let deleteButton = document.createElement("button")
 
         // Add appropriate containers and buttons with their respective classes
         mainCardContainer.classList.add("main_container")
         cardContainerOne.classList.add("container_one")
         cardContainerTwo.classList.add("container_two")
         readButton.id = "change_status"
+        deleteButton.id = "delete_button"
 
         if (book.readStatus.toLowerCase() === "no") {
             readButton.textContent = "Have Read?"
@@ -61,12 +63,13 @@ function displayBookToLibrary() {
         bookTitle.textContent = book.title
         author.textContent = book.author
         numPages.textContent = `${book.numPages} Pages`
+        deleteButton.textContent = "X"
 
         mainContent.append(mainCardContainer)
         mainCardContainer.append(cardContainerOne)
         cardContainerOne.append(bookTitle, author)
         mainCardContainer.append(cardContainerTwo)
-        cardContainerTwo.append(numPages, readStatus, readButton)
+        cardContainerTwo.append(numPages, readStatus, readButton, deleteButton)
 
          // Add button event listener to switch between read and have not read
         readButton.addEventListener('click', () => {
@@ -80,6 +83,18 @@ function displayBookToLibrary() {
                 readStatus.textContent = `${book.readStatus}, have not yet read`
             }
         })
+
+        deleteButton.addEventListener('click', () => {
+            const idToRemove = book.id
+            myLibrary = myLibrary.filter(book => book.id !== idToRemove)
+            while (mainCardContainer.firstChild) {
+                mainCardContainer.replaceChildren()
+            }
+            while (mainContent.firstChild) {
+                mainContent.replaceChildren()
+            }
+            displayBookToLibrary()
+        })
     })
 }
 
@@ -87,5 +102,8 @@ function displayBookToLibrary() {
 
 recordButton.addEventListener("click", () => {
     addBookToLibrary()
+    while (mainContent.firstChild) {
+        mainContent.replaceChildren()
+    }
     displayBookToLibrary()
 })
