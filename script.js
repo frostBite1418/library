@@ -7,17 +7,14 @@ let myLibrary = []
 // Select record button
 const recordButton = document.getElementById("record")
 
-function Book(author, title, numPages, readStatus) {
-    // Constructor will throw an error if call did not include "new"
-    if (!new.target) {
-        throw Error ("Use the keyword 'new' to create a book object")
+class Book {
+    constructor(author, title, numPages, readStatus) {
+        this.author = author
+        this.title = title
+        this.numPages = numPages
+        this.readStatus = readStatus
+        this.id = crypto.randomUUID()
     }
-
-    this.author = author
-    this.title = title
-    this.numPages = numPages
-    this.readStatus = readStatus
-    this.id = crypto.randomUUID()
 }
 
 function addBookToLibrary() {
