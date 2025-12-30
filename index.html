@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Library</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <h1>Book Diary</h1>
-        <div>
-            <button type="submit" id="record">Record a book</button>
-        </div>
+      <h1>Book Diary</h1>
+      <!-- <div>
+        <button type="submit" id="record">Record a book</button>
+      </div> -->
+      <div class="formContainer">
+        <form id="myForm">
+          <label for="author">Author: </label>
+          <input type="text" name="author" id="author" />
+          <label for="bookTitle">Book Title:</label>
+          <input type="text" name="bookTitle" id="bookTitle" />
+          <label for="numPages"># of pages: </label>
+          <input type="number" name="numPages" id="numPages" />
+          <label for="readStatus">Finished reading?:</label>
+          <select name="readStatus" id="readStatus">
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+          <button type="submit" id="submit">Submit</button>
+        </form>
+      </div>
     </header>
-    <main>
-    </main>
-    
-</body>
+    <main></main>
+  </body>
 </html>
