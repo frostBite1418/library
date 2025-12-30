@@ -5,8 +5,7 @@ const mainContent = document.querySelector("main");
 let myLibrary = [];
 
 // Select record button
-// const recordButton = document.getElementById("record");
-const submitButton = document.getElementById("submit");
+const form = document.getElementById("myForm");
 
 class Book {
   constructor(author, title, numPages, readStatus) {
@@ -17,20 +16,6 @@ class Book {
     this.id = crypto.randomUUID();
   }
 }
-
-// Previous code using prompt
-// function addBookToLibrary() {
-//   alert(
-//     "You are about to create a new book. Please answer the following questions"
-//   );
-//   const title = prompt("What is the title of your book?");
-//   const author = prompt("Who is the author of the book?");
-//   const numPages = prompt("How many pages does the book have?");
-//   const readStatus = prompt("Have you finished reading the book? (Yes/No)");
-
-//   const newBook = new Book(author, title, numPages, readStatus);
-//   myLibrary.push(newBook);
-// }
 
 function addBookToLibraryForm() {
   const title = document.getElementById("bookTitle").value;
@@ -109,9 +94,50 @@ function displayBookToLibrary() {
   });
 }
 
-submitButton.addEventListener("click", (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   addBookToLibraryForm();
   mainContent.replaceChildren();
+  form.reset();
   displayBookToLibrary();
+});
+
+const authorInput = document.getElementById("author");
+const titleInput = document.getElementById("bookTitle");
+const numPagesInput = document.getElementById("numPages");
+
+authorInput.addEventListener("invalid", (event) => {
+  authorInput.setCustomValidity("I am expecting a name of an author");
+});
+
+authorInput.addEventListener("input", (event) => {
+  authorInput.setCustomValidity("");
+
+  if (!authorInput.checkValidity) {
+    authorInput.setCustomValidity("I am expecting an author");
+  }
+});
+
+titleInput.addEventListener("input", () => {
+  titleInput.setCustomValidity("");
+
+  if (!titleInput.checkValidity()) {
+    titleInput.setCustomValidity("I am expecting a book title");
+  }
+});
+
+titleInput.addEventListener("invalid", (event) => {
+  titleInput.setCustomValidity("I am expecting a book title");
+});
+
+numPagesInput.addEventListener("input", (event) => {
+  numPagesInput.setCustomValidity("");
+
+  if (!numPagesInput.checkValidity()) {
+    numPagesInput.setCustomValidity("I am expecting a number");
+  }
+});
+
+numPagesInput.addEventListener("invalid", (event) => {
+  numPagesInput.setCustomValidity("I am expecting a number");
 });
